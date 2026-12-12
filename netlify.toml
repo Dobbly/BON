@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/session"
+  to = "/.netlify/functions/bon-session"
+  status = 200
+
+[[redirects]]
+  from = "/api/bon"
+  to = "/.netlify/functions/bon-api"
+  status = 200
