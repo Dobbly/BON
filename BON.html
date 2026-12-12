@@ -1953,7 +1953,21 @@ $("#orderForm").addEventListener("submit",async e=>{e.preventDefault();const f=e
   paintTotal();if(!f.addr.value.trim()){msg.textContent=L("กรุณาใส่ที่อยู่จัดส่ง","Please add a delivery address");f.addr.focus();return}
   $("#orderSend").disabled=true;msg.textContent=L("กำลังส่ง…","Sending…");
   try{const vote=(f.querySelector("input[name=vote]:checked")||{}).value||"";
-    const o={id:"o"+Date.now().toString(36),name:f.name.value.trim().slice(0,80),phone:f.phone.value.trim().slice(0,20),email:f.email.value.trim().slice(0,120),addr:f.addr.value.trim().slice(0,400),qty:+f.qty.value,method:"post",total:oTotal(),note:f.note.value.trim().slice(0,200),vote,at:Date.now(),status:"new"};
+    const o={
+  id:"o"+Date.now().toString(36),
+  name:f.name.value.trim().slice(0,80),
+  phone:f.phone.value.trim().slice(0,20),
+  email:f.email.value.trim().slice(0,120),
+  addr:f.addr.value.trim().slice(0,400),
+  qty:+f.qty.value,
+  method:"post",
+  total:oTotal(),
+  note:f.note.value.trim().slice(0,200),
+  vote,
+  order_category: FUNDS[vote]?.n || "ไม่ระบุกิจกรรม",
+  at:Date.now(),
+  status:"new"
+};
     await loadMyOrders();const list=[...myOrderList,o].slice(-20);
     await db.doc("orders/"+uid).set({list,at:o.at});myOrderList=list;
     try{await db.doc("pocount/"+uid).set({qty:list.filter(x=>x.status!=="cancel").reduce((a,x)=>a+(+x.qty||0),0),vote,at:o.at})}catch(_){}f.reset();paintTotal();renderMyOrders();
